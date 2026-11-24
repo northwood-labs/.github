@@ -19,6 +19,11 @@
   source      = 'configs/templates/.kiro/steering/go-cli-application.md'
   destination = '.kiro/steering/go-cli-application.md'
 
+[[files]]
+  stub        = 'configs/stubs/.kiro/steering/golangci-lint-config-update.md'
+  source      = 'configs/templates/.kiro/steering/golangci-lint-config-update.md'
+  destination = '.kiro/steering/golangci-lint-config-update.md'
+
   #-------------------------------------------------------------------------------
   # GITHUB DIRECTORY
 
