@@ -73,6 +73,9 @@ defaults:
 
 # env:
 
+permissions:
+  contents: read
+
 jobs:
   lookup:
     runs-on: ubuntu-latest
