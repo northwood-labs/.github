@@ -53,7 +53,7 @@ Each release can add linters. Make every available linter visible in `linters.en
     golangci-lint linters --no-config --json
     ```
 
-    The output has `Enabled` and `Disabled` arrays. Combine them. Each entry has a `name` and a `deprecated` flag.
+   The output has `Enabled` and `Disabled` arrays. Combine them. Each entry has a `name` and a `deprecated` flag.
 
 2. Compare those names against `linters.enable`. A linter counts as already listed if it appears as an active value (`- name`) or as a comment (`# - name`).
 

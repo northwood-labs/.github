@@ -7,7 +7,7 @@ description: Instructions for authenticating with AWS in order to leverage AWS M
 ---
 
 <!-- @config-manager:start add-code-comments -->
-# Authenticating with AWS MCP
+## Authenticating with AWS MCP
 
 The Agent Toolkit for AWS gives AI coding agents the tools, knowledge, and guardrails to build, deploy, and manage applications on AWS. It works with existing coding agents (Kiro, Claude Code, Cursor, Codex) — no need to switch tools or learn a new workflow. It gives agents secure access to AWS services, current documentation, and step-by-step guidance, which helps avoid common failures: choosing the wrong service, misconfiguring resources, or retrying operations on newer services the agent was not trained on.
 
@@ -18,7 +18,7 @@ The Agent Toolkit for AWS gives AI coding agents the tools, knowledge, and guard
 
 Follow the steps below in order only when authentication is needed.
 
-## Step 1: Find the AWS profile from the MCP configuration
+### Step 1: Find the AWS profile from the MCP configuration
 
 Read both `~/.kiro/settings/mcp.json` and `<workspace>/.kiro/settings/mcp.json`. Locate the MCP server whose args contain `https://aws-mcp.us-east-1.api.aws/mcp` — this is the AWS Agent Toolkit MCP server.
 
@@ -29,7 +29,7 @@ In that server's configuration, look for an `AWS_PROFILE` value in either locati
 
 If found, use that profile value in Step 3 and skip Step 2.
 
-## Step 2: List profiles when none is configured
+### Step 2: List profiles when none is configured
 
 Perform this step only if you cannot read the MCP configuration files, or they do not define `AWS_PROFILE`.
 
@@ -63,7 +63,7 @@ msa-ro                   -                        oidc:nwl, sso.GetRoleCredentia
 
 **CRITICAL:** NEVER ASSUME WHICH PROFILE THE USER WANTS. The user MUST explicitly select one before you continue.
 
-## Step 3: Authenticate
+### Step 3: Authenticate
 
 Run the command below, substituting the profile value from Step 1 or Step 2. It opens a web browser for the user to complete authentication — wait patiently for them to finish before continuing.
 
@@ -77,7 +77,7 @@ For example, if the profile is `sandbox`:
 aws sso login --profile sandbox
 ```
 
-## Step 4: Verify
+### Step 4: Verify
 
 Confirm success by making an AWS MCP call (for example, asking "What AWS Regions are available?"). A successful response means authentication worked and you can proceed with the user's original task.
 <!-- @config-manager:end add-code-comments -->

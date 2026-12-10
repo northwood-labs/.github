@@ -30,7 +30,7 @@
 ## Terraform
 
 * [step-security/tfclean](https://github.com/step-security/tfclean)
-* [step-security/terragrunt-action](https://github.com/step-security/terragrunt-action)
+* [step-security/Terragrunt-action](https://github.com/step-security/terragrunt-action)
 
 ---
 
@@ -123,7 +123,7 @@
 * [step-security/setup-homebrew](https://github.com/step-security/setup-homebrew)
 * [step-security/setup-opa](https://github.com/step-security/setup-opa)
 * [step-security/setup-qemu-action](https://github.com/step-security/setup-qemu-action)
-* [step-security/setup-terraform](https://github.com/step-security/setup-terraform)
+* [step-security/setup-Terraform](https://github.com/step-security/setup-terraform)
 * [step-security/setup-tflint](https://github.com/step-security/setup-tflint)
 * [step-security/skywalking-eyes](https://github.com/step-security/skywalking-eyes)
 * [step-security/slash-command-dispatch](https://github.com/step-security/slash-command-dispatch)
@@ -132,9 +132,9 @@
 * [step-security/split-strings](https://github.com/step-security/split-strings)
 * [step-security/tag-push-action](https://github.com/step-security/tag-push-action)
 * [step-security/taiki-e-install-action](https://github.com/step-security/taiki-e-install-action)
-* [step-security/terraform-composite-actions](https://github.com/step-security/terraform-composite-actions)
-* [step-security/terraform-docs-action](https://github.com/step-security/terraform-docs-action)
-* [step-security/terraform-fmt](https://github.com/step-security/terraform-fmt)
+* [step-security/Terraform-composite-actions](https://github.com/step-security/terraform-composite-actions)
+* [step-security/Terraform-docs-action](https://github.com/step-security/terraform-docs-action)
+* [step-security/Terraform-fmt](https://github.com/step-security/terraform-fmt)
 * [step-security/test-reporting](https://github.com/step-security/test-reporting)
 * [step-security/tim-actions-dco](https://github.com/step-security/tim-actions-dco)
 * [step-security/workflow-conclusion-action](https://github.com/step-security/workflow-conclusion-action)

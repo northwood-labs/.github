@@ -56,11 +56,13 @@ rules:
         - actions/*
         - astral-sh/setup-uv
         - github/codeql-action/*
+        - golang/govulncheck-action
         - google/osv-scanner-action/osv-scanner-action
         - northwood-labs/*
         - orhun/git-cliff-action
         - ossf/scorecard-action
         - step-security/*
+        - suzuki-shunsuke/pinact-action
         - trufflesecurity/trufflehog
 
   # https://docs.zizmor.sh/audits/#github-app

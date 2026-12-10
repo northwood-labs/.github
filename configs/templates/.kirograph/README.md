@@ -1,7 +1,7 @@
 <!-- @config-manager:start kg-readme -->
-# Kirograph
+# KiroGraph
 
-We use [Kirograph] to provide a knowledge graph for LLMs and MCP servers to leverage. Obviously, this is designed to work specifically with [Kiro].
+We use [KiroGraph] to provide a knowledge graph for LLMs and MCP servers to leverage. Obviously, this is designed to work specifically with [Kiro].
 
 ## Prerequisites
 
@@ -10,19 +10,19 @@ We use [Kirograph] to provide a knowledge graph for LLMs and MCP servers to leve
 
 ## Installation
 
-### Install Kirograph CLI (first time)
+### Install KiroGraph CLI (first time)
 
 ```bash
 sudo npm install -g kirograph
 ```
 
-### Install Kirograph into your project
+### Install KiroGraph into your project
 
 ```bash
 npx -y kirograph install
 ```
 
-Kirograph's indexing will work best when your functions and complex code sections have comments which explain _why_ the code exists.
+KiroGraph's indexing will work best when your functions and complex code sections have comments which explain _why_ the code exists.
 
 [Kiro]: https://kiro.dev
 [Kirograph]: https://github.com/davide-desio-eleva/kirograph

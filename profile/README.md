@@ -16,7 +16,7 @@ We believe that all of this can be made better, and we intend to try.
 ---
 
 <div align="center">
-  
+
 [Website] • [Crunchbase] • [LinkedIn] • [Pinterest] • [Facebook] • [Instagram] • [TikTok] • [YouTube] • [Mastodon] • [Threads] • [Bluesky] • [X]
 
 **Support open-source:** [GitHub Sponsors] • [OpenCollective] • [Liberapay]

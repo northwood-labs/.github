@@ -7,7 +7,7 @@ description: Instructions for generating an AGENTS.md file which includes the cr
 ---
 
 <!-- @config-manager:start agents-md -->
-# Generate AGENTS.md
+## Generate AGENTS.md
 
 Analyze the existing codebase, understand how it works and what it's trying to do, then create an `AGENTS.md` which provides future agents the guidance necessary to be highly effective. Include notes about hooks, agents, steering documents, and more. If it would be best to create a set of documents in order to optimize for token usage, please do that.
 

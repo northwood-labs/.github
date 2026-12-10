@@ -1,12 +1,11 @@
 <!-- @config-manager:start content -->
 ---
-description: 'Terraform Conventions and Guidelines'
-applyTo: '**/*.tf'
----
+
+## Description: 'Terraform conventions and guidelines' applyTo: '**/*.tf'
 
 # Terraform Conventions
 
-## General Instructions
+## General instructions
 
 * Use Terraform to provision and manage infrastructure.
 * Use version control for your Terraform configurations.
@@ -67,7 +66,7 @@ applyTo: '**/*.tf'
   * Avoid, or remove, unnecessary data sources; they slow down `plan` and `apply` operations.
 * Use `locals` for values that are used multiple times to ensure consistency.
 
-## Style and Formatting
+## Style and formatting
 
 * Follow Terraform best practices for resource naming and organization.
   * Use descriptive names for resources, variables, and outputs.

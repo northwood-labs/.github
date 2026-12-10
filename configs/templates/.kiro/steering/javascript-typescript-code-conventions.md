@@ -78,7 +78,7 @@ When resolving lint issues across the project (not just a single file), follow t
 6. After clearing all errors for a given linter, re-run `oxlint --import-plugin --jsdoc-plugin --jsx-a11y-plugin --react-perf-plugin --fix --no-error-on-unmatched-pattern .` to confirm the count dropped and no new issues were introduced.
 7. Continue until the full run reports zero issues.
 
-### tsc
+### Tsc
 
 When resolving lint issues across the project (not just a single file), follow this process:
 

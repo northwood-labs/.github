@@ -7,19 +7,19 @@ description: Patterns to use when creating or updating a Go-based CLI or TUI app
 ---
 
 <!-- @config-manager:start cli-patterns -->
-# Go CLI Tool Patterns
+## Go CLI tool patterns
 
 This repository is a Go CLI tool. Follow these conventions when writing or modifying code.
 
 For general-purpose Go coding conventions (linting, error handling, style rules, suppression comments, etc.), refer to `.kiro/steering/go-code-conventions.md`. This document covers only the CLI-specific project structure and patterns.
 
-## Project structure
+### Project structure
 
 * `main.go` — minimal entrypoint; calls `cmd.Execute()` and nothing else.
 * `cmd/` — Cobra command definitions. One file per command (e.g., `root.go`, `serve.go`).
 * Module path uses a vanity import domain (e.g., `go.nwlabs.dev/<project>`).
 
-## License header
+### License header
 
 Every `.go` file must begin with the Apache 2.0 copyright header:
 
@@ -41,7 +41,7 @@ Every `.go` file must begin with the Apache 2.0 copyright header:
 
 Use the current year for new files.
 
-## CLI framework
+### CLI framework
 
 * Use `github.com/spf13/cobra` for command structure.
 * Use `charm.land/fang/v2` to wrap Cobra execution for terminal color support.
@@ -52,7 +52,7 @@ Use the current year for new files.
 * Use `charm.land/lipgloss/v2` for general purpose terminal coloring.
 * Use the `charm.land/<library>/v2` import variants instead of the older `github.com/charmbracelet/` imports.
 
-## Configuration management
+### Configuration management
 
 * Use `github.com/knadh/koanf` for configuration management. Do not use `github.com/spf13/viper`.
 * Store user configuration files in `$XDG_CONFIG_HOME`. When that environment variable is not set, fall back to the default defined by the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) (`$HOME/.config`).
@@ -68,7 +68,7 @@ When a CLI tool accepts configuration from multiple sources, resolve values in t
 
 A higher-priority source always overrides a lower-priority one.
 
-## Command conventions
+### Command conventions
 
 * Define each command as a `var` block with a `*cobra.Command` struct.
 * CLI flag variables are prefixed with lowercase `f` (e.g., `fToggle`, `fVerbose`).
@@ -77,7 +77,7 @@ A higher-priority source always overrides a lower-priority one.
 * `Execute()` takes a `context.Background()` and passes it through `fang.Execute()`.
 * Exit with `os.Exit(1)` on error from `Execute()`.
 
-## Import organization
+### Import organization
 
 Group imports in this order, separated by blank lines:
 
@@ -87,7 +87,7 @@ Group imports in this order, separated by blank lines:
 
 Use named imports only when needed to avoid collisions (e.g., `clihelpers "go.nwlabs.dev/cli-helpers/v2"`).
 
-## Version command
+### Version command
 
 Every CLI tool must include a `cmd/version.go` file that provides a `version` subcommand. It always follows this exact pattern:
 
@@ -110,7 +110,7 @@ Key points:
 * It is registered on `rootCmd` in `init()`.
 * No other imports are needed beyond the `clihelpers` alias.
 
-## Package documentation
+### Package documentation
 
 Every package must have a `doc.go` file containing the package-level documentation comment. The file follows this structure:
 
