@@ -9,7 +9,7 @@ jobs:
     steps:
       # @config-manager:start harden-runner
       - name: Harden Runner
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       # @config-manager:end harden-runner
 
       # @config-manager:start workflow-clone
@@ -33,7 +33,7 @@ jobs:
       # @config-manager:end workflow-https-pat
       # @config-manager:start github-app-token
       - name: Fetch temporary app token for job
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: gh_token
         # @config-manager:end github-app-token
 
@@ -64,7 +64,7 @@ jobs:
 
       # @config-manager:start workflow-dependency-review
       - name: "Dependency Review"
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
           license-check: true
@@ -75,7 +75,7 @@ jobs:
 
       # @config-manager:start workflow-app-token
       - name: Fetch temporary app token for job
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: gh_token
         with:
           client-id: ${{ vars.SECRET_SYNC_CLIENT_ID }}
