@@ -62,6 +62,7 @@ rules:
         - orhun/git-cliff-action
         - ossf/scorecard-action
         - step-security/*
+        - suzuki-shunsuke/pinact-action
         - trufflesecurity/trufflehog
 
   # https://docs.zizmor.sh/audits/#github-app
