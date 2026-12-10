@@ -7,7 +7,7 @@ description: Use this as a strong guide when creating a root-level README docume
 ---
 
 <!-- @config-manager:start root-level-readme -->
-# Root-level README
+## Root-level README
 
 Create a root level README.md containing:
 

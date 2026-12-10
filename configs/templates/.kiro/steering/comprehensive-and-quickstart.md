@@ -7,7 +7,7 @@ description: Instructions for generating both a simpler "Quick Flow Summary" doc
 ---
 
 <!-- @config-manager:start comprehensive-and-quickstart -->
-# Comprehensive and Quickstart
+## Comprehensive and quickstart
 
 Create two documents which describe this project.
 

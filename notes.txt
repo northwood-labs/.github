@@ -28,14 +28,6 @@ cask "datagrip"
 
 ---
 
-level=warning msg="[linter] exhaustive: the value 'map' has been replaced by 'mapliteral'."
-level=warning msg="[linter] exhaustive: the option 'ignore-enum-members' has been replaced by 'ignore-constants'."
-level=warning msg="[linter] exhaustive: the option 'ignore-enum-types' has been replaced by 'ignore-types'."
-level=warning msg="[formatter] gofumpt: `extra-rules` is deprecated, please use `extra.group-params` and `extra.clothe-returns` instead."
-level=warning msg="[formatter] gofumpt: `extra-rules` is deprecated, please use `extra.group-params` and `extra.clothe-returns` instead."
-
----
-
 # config-manager sync ghapp
 # generate-contributors ghapp
 # changelog ghapp

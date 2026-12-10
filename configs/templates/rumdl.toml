@@ -347,34 +347,35 @@
 
 # https://rumdl.dev/md044/
 [MD044]
-  # @config-manager:start md044
   # proper-names
   enabled = true
   code-blocks = false
   html-elements = false
   html-comments = true
-  # @config-manager:end md044
   names = [
     # @config-manager:start proper-names
-    "CSS",
+    ":dependabot:",
+    "@dependabot",
     "Commonmark",
+    "CSS",
     "Dependabot",
     "GFM",
     "GitHub-Flavored Markdown",
     "HTML",
     "JSON",
     "KiroGraph",
+    "macOS",
     "Markdown",
     "Northwood Labs",
     "OpenTofu",
-    "TOML",
     "Terraform",
     "Terragrunt",
     "Terratest",
+    "TOML",
     "XML",
     "YAML",
-    "macOS",
     # @config-manager:end proper-names
+    "/terratest/",
   ]
 
   #-------------------------------------------------------------------------------

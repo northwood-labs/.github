@@ -285,7 +285,7 @@ linters:
             - github.com/lithammer/dedent
             - github.com/microcosm-cc/bluemonday
             - github.com/natefinch/atomic
-            - github.com/nlnwa/whatwg-url
+            - github.com/nationallibraryofnorway/whatwg-url
             - github.com/oklog/ulid
             - github.com/owenrumney/go-sarif
             - github.com/pelletier/go-toml/v2
@@ -363,7 +363,7 @@ linters:
             - pkg: "github.com/spf13/viper"
               desc: Use github.com/knadh/koanf instead.
 
-            - pkg: "github.com/stretchr/testify"
+            - pkg: "github.com/go-openapi/testify"
               desc: Use github.com/go-openapi/testify instead.
 
             - pkg: "go.uber.org/zap"
@@ -803,14 +803,11 @@ linters:
       # @config-manager:end linters-settings-gocritic
 
     gocyclo:
-      # @config-manager:start linters-settings-gocyclo
       # Minimal code complexity to report.
       # Default: 30 (but we recommend 10-20)
       min-complexity: 21
-      # @config-manager:end linters-settings-gocyclo
 
     godoclint:
-      # @config-manager:start linters-settings-godoclint
       # Default set of rules to enable.
       # Possible values are: `basic`, `all` or `none`.
       # Default: `basic` (enables `pkg-doc`, `single-pkg-doc`, `start-with-name`, and `deprecated`)
@@ -880,7 +877,6 @@ linters:
           # Include unexported symbols when applying the `start-with-name` rule.
           # Default: false
           include-unexported: false
-          # @config-manager:end linters-settings-godoclint
 
     godot:
       # @config-manager:start linters-settings-godot
@@ -3345,9 +3341,19 @@ formatters:
       # Default: ""
       module-path: ""
 
-      # Choose whether to use the extra rules.
-      # Default: false
-      extra-rules: true
+      extra:
+        # Groups function parameters with repeated types.
+        # Default: false
+        group-params: true
+
+        # Clothes naked returns in functions with named results.
+        # Default: false
+        clothe-returns: true
+
+        # Multi-line function calls with the opening parenthesis at the end of a
+        # line should place the closing parenthesis at the start of a line.
+        # Default: false
+        balance-calls: true
       # @config-manager:end formatters-settings-gofumpt
 
     goimports:

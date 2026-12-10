@@ -1,8 +1,7 @@
 <!-- @config-manager:start content -->
 ---
-description: 'Documentation and content creation standards'
-applyTo: '**/*.md'
----
+
+## Description: 'Documentation and content creation standards' applyTo: '**/*.md'
 
 # Markdown Content Rules
 

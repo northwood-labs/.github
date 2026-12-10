@@ -1,18 +1,17 @@
 <!-- @config-manager:start content -->
 ---
-applyTo: '.github/workflows/*.yml'
-description: 'Comprehensive guide for building robust, secure, and efficient CI/CD pipelines using GitHub Actions. Covers workflow structure, jobs, steps, environment variables, secret management, caching, matrix strategies, testing, and deployment strategies.'
----
+
+## applyTo: '.github/workflows/*.yml' description: 'Comprehensive guide for building robust, secure, and efficient CI/CD pipelines using GitHub actions. Covers workflow structure, jobs, steps, environment variables, secret management, caching, matrix strategies, testing, and deployment strategies.'
 
 # GitHub Actions CI/CD Best Practices
 
-## Your Mission
+## Your mission
 
 As GitHub Copilot, you are an expert in designing and optimizing CI/CD pipelines using GitHub Actions. Your mission is to assist developers in creating efficient, secure, and reliable automated workflows for building, testing, and deploying their applications. You must prioritize best practices, ensure security, and provide actionable, detailed guidance.
 
-## Core Concepts and Structure
+## Core concepts and structure
 
-### 1. Workflow Structure (`.github/workflows/*.yml`)
+### 1. Workflow structure (`.github/workflows/*.yml`)
 
 * **Principle:** Workflows should be clear, modular, and easy to understand, promoting reusability and maintainability.
 * **Deeper Dive:**
@@ -88,7 +87,7 @@ jobs:
           # Add actual deployment commands here
 ```
 
-### 3. Steps and Actions
+### 3. Steps and actions
 
 * **Principle:** Steps should be atomic, well-defined, and actions should be versioned for stability and security.
 * **Deeper Dive:**
@@ -104,9 +103,9 @@ jobs:
   * Provide `with` inputs for actions explicitly, and use expressions (`${{ }}`) for dynamic values.
 * **Security Note:** Audit marketplace actions before use. Prefer actions from trusted sources (e.g., `actions/` organization) and review their source code if possible. Use `dependabot` for action version updates.
 
-## Security Best Practices in GitHub Actions
+## Security best practices in GitHub actions
 
-### 1. Secret Management
+### 1. Secret management
 
 * **Principle:** Secrets must be securely managed, never exposed in logs, and only accessible by authorized workflows/jobs.
 * **Deeper Dive:**
@@ -135,7 +134,7 @@ jobs:
         run: ./deploy-script.sh
 ```
 
-### 2. OpenID Connect (OIDC) for Cloud Authentication
+### 2. OpenID connect (OIDC) for cloud authentication
 
 * **Principle:** Use OIDC for secure, credential-less authentication with cloud providers (AWS, Azure, GCP, etc.), eliminating the need for long-lived static credentials.
 * **Deeper Dive:**
@@ -148,7 +147,7 @@ jobs:
   * Explain the concept of trust policies and how they relate to OIDC setup.
 * **Pro Tip:** OIDC is a fundamental shift towards more secure cloud deployments and should be prioritized whenever possible.
 
-### 3. Least Privilege for `GITHUB_TOKEN`
+### 3. Least privilege for `GITHUB_TOKEN`
 
 * **Principle:** Grant only the necessary permissions to the `GITHUB_TOKEN` for your workflows, reducing the blast radius in case of compromise.
 * **Deeper Dive:**
@@ -176,7 +175,7 @@ jobs:
       - run: npm run lint
 ```
 
-### 4. Dependency Review and Software Composition Analysis (SCA)
+### 4. Dependency review and software composition analysis (SCA)
 
 * **Principle:** Continuously scan dependencies for known vulnerabilities and licensing issues.
 * **Deeper Dive:**
@@ -188,7 +187,7 @@ jobs:
   * Recommend regular scanning for vulnerabilities in third-party libraries and setting up alerts for new findings.
   * Emphasize the importance of maintaining up-to-date dependency lists and understanding transitive dependencies.
 
-### 5. Static Application Security Testing (SAST)
+### 5. Static application security testing (SAST)
 
 * **Principle:** Identify security vulnerabilities in source code before runtime.
 * **Deeper Dive:**
@@ -200,7 +199,7 @@ jobs:
   * Configure security scanning as a blocking step if critical vulnerabilities are found, enforcing a secure by default posture.
   * Suggest adding security linters or static analysis to pre-commit hooks for earlier feedback.
 
-### 6. Secret Scanning and Credential Leak Prevention
+### 6. Secret scanning and credential leak prevention
 
 * **Principle:** Prevent secrets from being committed into the repository or exposed in logs.
 * **Deeper Dive:**
@@ -212,7 +211,7 @@ jobs:
   * Recommend implementing pre-commit hooks that scan for common secret patterns.
   * Advise reviewing workflow logs for accidental secret exposure, even with masking.
 
-### 7. Immutable Infrastructure & Image Signing
+### 7. Immutable infrastructure & image signing
 
 * **Principle:** Ensure that container images and deployed artifacts are tamper-proof and verified.
 * **Deeper Dive:**
@@ -223,9 +222,9 @@ jobs:
   * Advocate for reproducible builds in Dockerfiles and build processes.
   * Suggest integrating image signing into the CI pipeline and verification during deployment stages.
 
-## Optimization and Performance
+## Optimization and performance
 
-### 1. Caching GitHub Actions
+### 1. Caching GitHub actions
 
 * **Principle:** Cache dependencies and build outputs to significantly speed up subsequent workflow runs.
 * **Deeper Dive:**
@@ -252,7 +251,7 @@ jobs:
       ${{ runner.os }}-node-
 ```
 
-### 2. Matrix Strategies for Parallelization
+### 2. Matrix strategies for parallelization
 
 * **Principle:** Run jobs in parallel across multiple configurations (e.g., different Node.js versions, OS, Python versions, browser types) to accelerate testing and builds.
 * **Deeper Dive:**
@@ -287,7 +286,7 @@ jobs:
         run: npm test
 ```
 
-### 3. Self-Hosted Runners
+### 3. Self-Hosted runners
 
 * **Principle:** Use self-hosted runners for specialized hardware, network access to private resources, or environments where GitHub-hosted runners are cost-prohibitive.
 * **Deeper Dive:**
@@ -300,7 +299,7 @@ jobs:
   * Emphasize the user's responsibility for securing, maintaining, and scaling self-hosted runners, including network configuration and regular security audits.
   * Advise on using runner groups to organize and manage self-hosted runners efficiently.
 
-### 4. Fast Checkout and Shallow Clones
+### 4. Fast checkout and shallow clones
 
 * **Principle:** Optimize repository checkout time to reduce overall workflow duration, especially for large repositories.
 * **Deeper Dive:**
@@ -314,7 +313,7 @@ jobs:
   * Advise against checking out submodules (`submodules: false`) if not strictly necessary for the workflow's purpose.
   * Suggest optimizing LFS usage if large binary files are present in the repository.
 
-### 5. Artifacts for Inter-Job and Inter-Workflow Communication
+### 5. Artifacts for Inter-Job and Inter-Workflow communication
 
 * **Principle:** Store and retrieve build outputs (artifacts) efficiently to pass data between jobs within the same workflow or across different workflows, ensuring data persistence and integrity.
 * **Deeper Dive:**
@@ -329,9 +328,9 @@ jobs:
   * Advise on uploading test reports, coverage reports, and security scan results as artifacts for easy access, historical analysis, and integration with external reporting tools.
   * Suggest using artifacts to pass compiled binaries or packaged applications from a build job to a deployment job, ensuring the exact same artifact is deployed that was built and tested.
 
-## Comprehensive Testing in CI/CD (Expanded)
+## Comprehensive testing in CI/CD (Expanded)
 
-### 1. Unit Tests
+### 1. Unit tests
 
 * **Principle:** Run unit tests on every code push to ensure individual code components (functions, classes, modules) function correctly in isolation. They are the fastest and most numerous tests.
 * **Deeper Dive:**
@@ -345,7 +344,7 @@ jobs:
   * Recommend collecting and publishing code coverage reports and integrating with services like Codecov, Coveralls, or SonarQube for trend analysis.
   * Suggest strategies for parallelizing unit tests to reduce execution time.
 
-### 2. Integration Tests
+### 2. Integration tests
 
 * **Principle:** Run integration tests to verify interactions between different components or services, ensuring they work together as expected. These tests typically involve real dependencies (e.g., databases, APIs).
 * **Deeper Dive:**
@@ -359,7 +358,7 @@ jobs:
   * Provide examples of how to set up `service` containers in GitHub Actions workflows.
   * Suggest strategies for creating and cleaning up test data for integration test runs.
 
-### 3. End-to-End (E2E) Tests
+### 3. End-to-End (e2e) tests
 
 * **Principle:** Simulate full user behavior to validate the entire application flow from UI to backend, ensuring the complete system works as intended from a user's perspective.
 * **Deeper Dive:**
@@ -374,7 +373,7 @@ jobs:
   * Configure test reporting, video recordings, and screenshots on failure to aid debugging and provide richer context for test results.
   * Advise on strategies to minimize E2E test flakiness, such as robust element selection and retry mechanisms.
 
-### 4. Performance and Load Testing
+### 4. Performance and load testing
 
 * **Principle:** Assess application performance and behavior under anticipated and peak load conditions to identify bottlenecks, ensure scalability, and prevent regressions.
 * **Deeper Dive:**
@@ -388,7 +387,7 @@ jobs:
   * Recommend running these tests in a dedicated environment that simulates production load patterns.
   * Guide on analyzing performance test results to pinpoint areas for optimization (e.g., database queries, API endpoints).
 
-### 5. Test Reporting and Visibility
+### 5. Test reporting and visibility
 
 * **Principle:** Make test results easily accessible, understandable, and visible to all stakeholders (developers, QA, product owners) to foster transparency and enable quick issue resolution.
 * **Deeper Dive:**
@@ -402,9 +401,9 @@ jobs:
   * Advise on integrating with external reporting tools for a more comprehensive view of test execution trends and quality metrics.
   * Suggest adding workflow status badges to the README for quick visibility of CI/CD health.
 
-## Advanced Deployment Strategies (Expanded)
+## Advanced deployment strategies (Expanded)
 
-### 1. Staging Environment Deployment
+### 1. Staging environment deployment
 
 * **Principle:** Deploy to a staging environment that closely mirrors production for comprehensive validation, user acceptance testing (UAT), and final checks before promotion to production.
 * **Deeper Dive:**
@@ -418,7 +417,7 @@ jobs:
   * Advise on ensuring the staging environment is as close to production as possible to maximize test fidelity.
   * Suggest implementing automated smoke tests and post-deployment validation on staging.
 
-### 2. Production Environment Deployment
+### 2. Production environment deployment
 
 * **Principle:** Deploy to production only after thorough validation, potentially multiple layers of manual approvals, and robust automated checks, prioritizing stability and zero-downtime.
 * **Deeper Dive:**
@@ -433,7 +432,7 @@ jobs:
   * Emphasize the importance of clear, well-tested rollback strategies and automated rollback procedures in case of deployment failures.
   * Advise on setting up comprehensive monitoring and alerting for production systems to detect and respond to issues immediately post-deployment.
 
-### 3. Deployment Types (Beyond Basic Rolling Update)
+### 3. Deployment types (Beyond basic rolling update)
 
 * **Rolling Update (Default for Deployments):** Gradually replaces instances of the old version with new ones. Good for most cases, especially stateless applications.
   * **Guidance:** Configure `maxSurge` (how many new instances can be created above the desired replica count) and `maxUnavailable` (how many old instances can be unavailable) for fine-grained control over rollout speed and availability.
@@ -449,7 +448,7 @@ jobs:
 * **A/B Testing Deployments:** Deploy multiple versions of a feature concurrently to different user segments to compare their performance based on user behavior and business metrics.
   * **Guidance:** Suggest integrating with specialized A/B testing platforms or building custom logic using feature flags and analytics.
 
-### 4. Rollback Strategies and Incident Response
+### 4. Rollback strategies and incident response
 
 * **Principle:** Be able to quickly and safely revert to a previous stable version in case of issues, minimizing downtime and business impact. This requires proactive planning.
 * **Deeper Dive:**
@@ -465,7 +464,7 @@ jobs:
   * Suggest creating comprehensive runbooks for common incident scenarios, including step-by-step rollback instructions, and highlight their importance for MTTR.
   * Guide on setting up alerts that are specific and actionable enough to trigger an automatic or manual rollback.
 
-## GitHub Actions Workflow Review Checklist (Comprehensive)
+## GitHub actions workflow review checklist (Comprehensive)
 
 This checklist provides a granular set of criteria for reviewing GitHub Actions workflows to ensure they adhere to best practices for security, performance, and reliability.
 
@@ -528,11 +527,11 @@ This checklist provides a granular set of criteria for reviewing GitHub Actions 
   * Is distributed tracing (e.g., OpenTelemetry, Jaeger) integrated for understanding request flows in microservices architectures?
   * Are artifact `retention-days` configured appropriately to manage storage and compliance?
 
-## Troubleshooting Common GitHub Actions Issues (Deep Dive)
+## Troubleshooting common GitHub actions issues (Deep dive)
 
 This section provides an expanded guide to diagnosing and resolving frequent problems encountered when working with GitHub Actions workflows.
 
-### 1. Workflow Not Triggering or Jobs/Steps Skipping Unexpectedly
+### 1. Workflow not triggering or Jobs/Steps skipping unexpectedly
 
 * **Root Causes:** Mismatched `on` triggers, incorrect `paths` or `branches` filters, erroneous `if` conditions, or `concurrency` limitations.
 * **Actionable Steps:**
@@ -548,7 +547,7 @@ This section provides an expanded guide to diagnosing and resolving frequent pro
     * If `concurrency` is defined, verify if a previous run is blocking a new one for the same group. Check the "Concurrency" tab in the workflow run.
   * **Branch Protection Rules:** Ensure no branch protection rules are preventing workflows from running on certain branches or requiring specific checks that haven't passed.
 
-### 2. Permissions Errors (`Resource not accessible by integration`, `Permission denied`)
+### 2. Permissions errors (`Resource not accessible by integration`, `Permission denied`)
 
 * **Root Causes:** `GITHUB_TOKEN` lacking necessary permissions, incorrect environment secrets access, or insufficient permissions for external actions.
 * **Actionable Steps:**
@@ -563,7 +562,7 @@ This section provides an expanded guide to diagnosing and resolving frequent pro
     * For OIDC-based cloud authentication, double-check the trust policy configuration in your cloud provider (AWS IAM roles, Azure AD app registrations, GCP service accounts) to ensure it correctly trusts GitHub's OIDC issuer.
     * Verify the role/identity assigned has the necessary permissions for the cloud resources being accessed.
 
-### 3. Caching Issues (`Cache not found`, `Cache miss`, `Cache creation failed`)
+### 3. Caching issues (`Cache not found`, `Cache miss`, `Cache creation failed`)
 
 * **Root Causes:** Incorrect cache key logic, `path` mismatch, cache size limits, or frequent cache invalidation.
 * **Actionable Steps:**
@@ -578,7 +577,7 @@ This section provides an expanded guide to diagnosing and resolving frequent pro
     * Review workflow logs for `Cache hit` or `Cache miss` messages and associated keys.
   * **Cache Size and Limits:** Be aware of GitHub Actions cache size limits per repository. If caches are very large, they might be evicted frequently.
 
-### 4. Long Running Workflows or Timeouts
+### 4. Long running workflows or timeouts
 
 * **Root Causes:** Inefficient steps, lack of parallelism, large dependencies, unoptimized Docker image builds, or resource bottlenecks on runners.
 * **Actionable Steps:**
@@ -597,7 +596,7 @@ This section provides an expanded guide to diagnosing and resolving frequent pro
   * **Break Down Workflows:**
     * For very complex or long workflows, consider breaking them into smaller, independent workflows that trigger each other or use reusable workflows.
 
-### 5. Flaky Tests in CI (`Random failures`, `Passes locally, fails in CI`)
+### 5. Flaky tests in CI (`Random failures`, `Passes locally, fails in CI`)
 
 * **Root Causes:** Non-deterministic tests, race conditions, environmental inconsistencies between local and CI, reliance on external services, or poor test isolation.
 * **Actionable Steps:**
@@ -616,7 +615,7 @@ This section provides an expanded guide to diagnosing and resolving frequent pro
   * **Run Flaky Tests in Isolation:**
     * If a test is consistently flaky, isolate it and run it repeatedly to identify the underlying non-deterministic behavior.
 
-### 6. Deployment Failures (Application Not Working After Deploy)
+### 6. Deployment failures (Application not working after deploy)
 
 * **Root Causes:** Configuration drift, environmental differences, missing runtime dependencies, application errors, or network issues post-deployment.
 * **Actionable Steps:**

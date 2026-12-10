@@ -345,6 +345,7 @@
     "Terragrunt",
     "Terratest",
     "TOML",
+    "tsc",
     "YAML",
     # @config-manager:end proper-names
   ]
